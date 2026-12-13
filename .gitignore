@@ -1,4 +1,12 @@
+# R and RStudio
 .Rproj.user
 .Rhistory
 .RData
 .Ruserdata
+
+# Old shinyapps.io deploy records
+rsconnect/
+
+# Operating system files
+.DS_Store
+Thumbs.db

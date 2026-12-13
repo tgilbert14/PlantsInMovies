@@ -2515,50 +2515,44 @@
     }
   },
   "files": {
-    "R/biomes.R": {
-      "checksum": "08be91d2b70a1dfab27ddda87df7560b"
-    },
-    "R/charts.R": {
-      "checksum": "f885daa8819ee9bb05d744a9d88caadf"
-    },
-    "R/cinema.R": {
-      "checksum": "d2de8140764d3d7f4a731d4d3106d8fa"
-    },
-    "R/notebook.R": {
-      "checksum": "9aaff4e7ecf6779932f86afa86c9bd89"
-    },
     "app.R": {
-      "checksum": "2e72a1acf533ac8e6a8b691de435b8e2"
+      "checksum": "b48ba9683728867d30bc2389027fc003"
     },
-    "data/biome_tally.rds": {
-      "checksum": "b771db5463951b6e88163e8f1cb2f814"
-    },
-    "data/biome_totals.rds": {
-      "checksum": "3d6937839c339256458864f87b8466d2"
+    "data/family_counts.rds": {
+      "checksum": "1fc2cb7fec10e5de1a342bf3070fcb2f"
     },
     "data/meta.rds": {
-      "checksum": "c631d28a9fdf19f8ad5bd4a7e9374b02"
+      "checksum": "498af05ae4bc88121d37732d7005cbf5"
     },
-    "data/state_biome_family.rds": {
-      "checksum": "a682978204ad5269bb9ad47ead8f6eee"
+    "data/shared_counts.rds": {
+      "checksum": "3dd901efb06d557fa505bc4f10167b3e"
     },
-    "data/state_pairs.rds": {
-      "checksum": "9332e8c72328b9f427ff284e4476d09a"
+    "data/world_counts.rds": {
+      "checksum": "075af6497a8a56ca645555544a0725c1"
     },
-    "data/state_richness.rds": {
-      "checksum": "e5e96ed151b071a9dd126e7543ffe7ff"
+    "data/world_totals.rds": {
+      "checksum": "b65a3284d85852988507f1e4e801bcb8"
     },
-    "www/cinema-v3.js": {
-      "checksum": "d3b5aab801f4b5e96b42b2d17de906a6"
+    "R/chart_families.R": {
+      "checksum": "b97ddd2c4e485faf76b4698c1c2415b4"
     },
-    "www/cinema-v3.scss": {
-      "checksum": "3083942305c40457746e225e4b94ad8c"
+    "R/chart_shared.R": {
+      "checksum": "db448ea0e6124b63d62a56f0c323fda3"
     },
-    "www/cinema/atlas-v2.webp": {
-      "checksum": "b81e142c1f9d61a3950130a7dbaea6aa"
+    "R/chart_worlds.R": {
+      "checksum": "485c7e1eb74099c90553b92a998b507a"
     },
-    "www/cinema/share-v2.jpg": {
-      "checksum": "14d46da1857f3411a86b084dc2ad7545"
+    "R/helpers.R": {
+      "checksum": "aaad4b38d74e2d9d94796881aece4a0f"
+    },
+    "R/worlds.R": {
+      "checksum": "b0773e73af681f87abac9ff1b0989273"
+    },
+    "www/favicon.svg": {
+      "checksum": "e0712b5de4be34153adb081edebb8482"
+    },
+    "www/styles.css": {
+      "checksum": "823efcc315bb100d694458ad78a5ab5a"
     }
   },
   "users": null

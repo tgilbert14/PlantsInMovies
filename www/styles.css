@@ -1,0 +1,88 @@
+/* www/styles.css
+   The few page styles that the bslib theme in app.R does not cover. */
+
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 3rem;
+}
+
+a { color: #0c3b36; }
+
+/* Header */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  justify-content: flex-end;
+  font-size: 0.9rem;
+}
+h1 { font-size: clamp(2rem, 5vw, 2.9rem); margin: 1.25rem 0 0.5rem; }
+h2 { font-size: 1.5rem; margin: 0 0 0.35rem; }
+.lead { font-size: 1.1rem; max-width: 46rem; }
+.note { color: #5c6b63; font-size: 0.9rem; }
+
+/* The three world cards */
+.worlds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.world {
+  background: #fffdf8;
+  border: 1px solid #dcd2bd;
+  border-top-width: 4px;
+  border-radius: 8px;
+  padding: 1rem 1.1rem 0.4rem;
+}
+.world h3 { font-size: 1.25rem; margin: 0; }
+.world .film { color: #5c6b63; font-size: 0.9rem; margin-bottom: 0.5rem; }
+
+/* The state picker */
+.controls {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-end;
+  margin-bottom: 1.5rem;
+}
+.controls .shiny-input-container { flex: 1; margin-bottom: 0; }
+.controls .btn { min-height: 2.6rem; }
+
+/* A figure and everything that belongs to it */
+.fig,
+.about {
+  background: #fffdf8;
+  border: 1px solid #dcd2bd;
+  border-radius: 8px;
+  padding: 1.4rem 1.4rem 1rem;
+  margin-bottom: 1.5rem;
+}
+.fig > p,
+.about > p { max-width: 46rem; }
+.downloads { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+.downloads .btn { font-size: 0.9rem; }
+
+/* The chord diagram is square and never wider than 520px */
+.chord { max-width: 520px; margin: 0 auto; }
+.chord .shiny-plot-output { height: auto !important; aspect-ratio: 1 / 1; }
+
+/* The folds under each figure */
+.fold { border-top: 1px solid #dcd2bd; padding: 0.6rem 0; }
+.fold summary { cursor: pointer; font-weight: 600; }
+.fold[open] summary { margin-bottom: 0.6rem; }
+.fold pre {
+  background: #f6f1e7;
+  border: 1px solid #dcd2bd;
+  border-radius: 6px;
+  padding: 0.9rem;
+  font-size: 0.82rem;
+  max-height: 28rem;
+  overflow: auto;
+}
+.table-scroll { max-height: 22rem; overflow: auto; }
+
+@media (max-width: 600px) {
+  .links { justify-content: flex-start; }
+  .fig, .about { padding: 1rem 0.9rem 0.6rem; }
+}

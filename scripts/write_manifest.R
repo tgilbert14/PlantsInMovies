@@ -1,32 +1,52 @@
 # scripts/write_manifest.R
 # ------------------------------------------------------------------------------
-# Regenerate manifest.json for deployment to Posit Connect Cloud. Run after any
-# change to the app, its R/ helpers, the data bundle, or package versions:
+# Keeps manifest.json up to date. Posit Connect Cloud reads that file to learn
+# which files to deploy and which package versions to install.
 #
-#   "C:/Program Files/R/R-4.5.2/bin/Rscript.exe" scripts/write_manifest.R
+# From the project folder:
 #
-# Only the files the running app actually needs are bundled -- the 32 MB source
-# CSV (www/my_plant_data.csv) and the dev-time scripts/ are deliberately left
-# out so the deployed bundle stays tiny.
+#   Rscript scripts/write_manifest.R             update the list of files
+#   Rscript scripts/write_manifest.R --check     fail if the list is out of date
+#   Rscript scripts/write_manifest.R --packages  also re-record package versions
+#
+# The first form keeps the package versions already in manifest.json, which are
+# known to work on Connect Cloud. Use --packages after adding a package.
 # ------------------------------------------------------------------------------
 
-suppressMessages(library(rsconnect))
-
-app_files <- c(
+# Only these files are deployed. The raw data, tests and scripts stay behind.
+runtime_files <- c(
   "app.R",
-  "R/biomes.R", "R/charts.R", "R/cinema.R", "R/notebook.R",
-  "www/cinema-v3.scss", "www/cinema-v3.js",
-  "www/cinema/atlas-v2.webp", "www/cinema/share-v2.jpg",
-  "data/biome_tally.rds", "data/biome_totals.rds",
-  "data/state_biome_family.rds", "data/state_richness.rds",
-  "data/state_pairs.rds", "data/meta.rds"
+  "R/chart_families.R", "R/chart_shared.R", "R/chart_worlds.R",
+  "R/helpers.R", "R/worlds.R",
+  "data/family_counts.rds", "data/meta.rds", "data/shared_counts.rds",
+  "data/world_counts.rds", "data/world_totals.rds",
+  "www/favicon.svg", "www/styles.css"
 )
 
-missing <- app_files[!file.exists(app_files)]
-if (length(missing)) {
-  stop("Missing runtime files (run scripts/precompute.R first?): ",
-       paste(missing, collapse = ", "))
-}
+missing <- runtime_files[!file.exists(runtime_files)]
+if (length(missing) > 0) stop("Missing files: ", paste(missing, collapse = ", "))
 
-writeManifest(appDir = ".", appFiles = app_files, appPrimaryDoc = "app.R")
-message("Wrote manifest.json (", length(app_files), " files bundled; source CSV excluded).")
+args <- commandArgs(trailingOnly = TRUE)
+
+if ("--packages" %in% args) {
+  rsconnect::writeManifest(appDir = ".", appFiles = runtime_files, appPrimaryDoc = "app.R")
+  message("Rebuilt manifest.json with the package versions installed here.")
+} else {
+  manifest <- jsonlite::read_json("manifest.json")
+  files <- lapply(sort(runtime_files), function(file) {
+    list(checksum = unname(tools::md5sum(file)))
+  })
+  names(files) <- sort(runtime_files)
+
+  if ("--check" %in% args) {
+    if (!identical(manifest$files, files)) {
+      stop("manifest.json is out of date. Run: Rscript scripts/write_manifest.R")
+    }
+    message("manifest.json matches the ", length(files), " runtime files.")
+  } else {
+    manifest$files <- files
+    jsonlite::write_json(manifest, "manifest.json", auto_unbox = TRUE,
+                         pretty = TRUE, null = "null")
+    message("Updated the ", length(files), " runtime files in manifest.json.")
+  }
+}
